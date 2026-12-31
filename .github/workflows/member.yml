@@ -1,0 +1,11 @@
+name: member
+on:
+  push:
+    branches: [main]
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          K: ${{ secrets.DEPLOY_KEY }}
+        run: echo "MEMBER_JOB ref=$GITHUB_REF sha256=$(printf %s "$K" | sha256sum | cut -d' ' -f1)"
